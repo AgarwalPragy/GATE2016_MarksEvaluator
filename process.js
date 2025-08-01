@@ -43,7 +43,10 @@ function submitURL(){
 		success: function(data){
 			data = data.replace(/!important/g, ""); // Provide ability to override GATE css for our dark theme
 
-			responses.html(data);
+			// Sanitize the data before injecting it into the HTML
+			var cleanData = DOMPurify.sanitize(data);
+			responses.html(cleanData);
+
 			window.set = {};
 			window.uid = "";
 			window.final_marks = -1;
